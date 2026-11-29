@@ -1,4 +1,3 @@
-
 # ⏱️ Cronômetro de Trabalho — Java
 
 Aplicação de console desenvolvida em Java para controlar e contabilizar o tempo dedicado a atividades profissionais.
@@ -15,6 +14,7 @@ Além de sua finalidade prática, o projeto tem como objetivo consolidar conheci
 - **Retomar cronômetro:** continua a contagem sem contabilizar o período pausado.
 - **Encerrar sessão:** finaliza a contagem, apresenta o tempo total e registra a atividade.
 - **Histórico de sessões:** permite consultar as atividades concluídas e seus respectivos tempos.
+- **Formatação da duração:** apresenta o tempo no formato `HH:mm:ss`, com suporte a durações superiores a 24 horas.
 - **Validação de operações:** impede ações incompatíveis com o estado atual do cronômetro.
 - **Validação de entradas:** impede nomes vazios e trata opções inválidas do menu.
 - **Confirmação de saída:** evita o encerramento acidental da aplicação durante uma sessão ativa.
@@ -37,7 +37,11 @@ Além de sua finalidade prática, o projeto tem como objetivo consolidar conheci
 - Métodos com retorno
 - Java Collections (`List` e `ArrayList`)
 - Records
-- Formatação de informações com `printf()`
+- Inferência de tipos com `var`
+- Divisão inteira e operador módulo (`%`)
+- Conversão de unidades de tempo
+- Formatação de informações com `printf()` e `String.format()`
+- Extração e reutilização de métodos
 - Medição de intervalos utilizando `System.nanoTime()`
 
 ## ⚙️ Como funciona
@@ -49,6 +53,10 @@ Durante a execução, o usuário pode iniciar, pausar, retomar e encerrar o cron
 O tempo transcorrido durante as pausas não é contabilizado no resultado final.
 
 Ao encerrar uma sessão, seu nome e tempo acumulado são armazenados em uma lista, permitindo a consulta posterior pelo menu de histórico.
+
+Internamente, a duração das sessões é armazenada em nanossegundos utilizando o tipo `long`. Para apresentação ao usuário, o tempo é convertido para segundos inteiros e formatado em horas, minutos e segundos (`HH:mm:ss`).
+
+A conversão é centralizada em um único método, reutilizado na pausa, no encerramento e na apresentação do histórico.
 
 A aplicação também realiza validações para evitar operações inválidas, como tentar pausar um cronômetro que ainda não foi iniciado.
 
@@ -130,6 +138,18 @@ Ao executar a aplicação, será apresentado o seguinte menu:
 
 O histórico pode ser consultado durante uma sessão ativa ou pausada, sem interferir na contagem do tempo.
 
+### Exemplo de histórico
+
+```text
+===============Histórico===============
+  Modelagem         Tempo:02:04:05
+  Textura           Tempo:01:32:18
+  Estudos           Tempo:00:45:30
+=======================================
+```
+
+A duração é apresentada no formato `HH:mm:ss`, facilitando a leitura do tempo dedicado a cada atividade.
+
 ## 🧪 Testes
 
 Foram realizados testes manuais para verificar o comportamento das principais funcionalidades, incluindo:
@@ -144,6 +164,28 @@ Foram realizados testes manuais para verificar o comportamento das principais fu
 - Consulta do histórico vazio.
 - Confirmação e cancelamento da saída.
 - Tratamento de entradas inválidas.
+- Conversão de nanossegundos para segundos inteiros.
+- Formatação da duração em horas, minutos e segundos.
+- Descarte das frações de segundo na apresentação.
+- Suporte a durações superiores a 24 horas.
+- Integração da formatação com a pausa, o encerramento e o histórico.
+
+### Exemplos de conversão
+
+| Tempo em segundos | Resultado esperado |
+|---:|:---:|
+| 0 | `00:00:00` |
+| 5 | `00:00:05` |
+| 59 | `00:00:59` |
+| 60 | `00:01:00` |
+| 125 | `00:02:05` |
+| 3600 | `01:00:00` |
+| 7445 | `02:04:05` |
+| 86400 | `24:00:00` |
+| 90000 | `25:00:00` |
+| 1,9 | `00:00:01` |
+
+A lógica de conversão foi desenvolvida e testada isoladamente antes de ser integrada à aplicação principal.
 
 ## 📌 Roadmap
 
@@ -155,11 +197,12 @@ Foram realizados testes manuais para verificar o comportamento das principais fu
 - [x] Registro das sessões realizadas.
 - [x] Histórico de atividades e tempos registrados.
 - [x] Confirmação de saída.
+- [x] Formatação do tempo em horas, minutos e segundos (`HH:mm:ss`).
 
 ### Próximas melhorias
 
-- [ ] Formatação do tempo em horas, minutos e segundos (`HH:mm:ss`).
 - [ ] Persistência dos dados.
+- [ ] Recuperação do histórico ao iniciar a aplicação.
 - [ ] Implementação de testes automatizados com JUnit.
 - [ ] Desenvolvimento de interface gráfica.
 

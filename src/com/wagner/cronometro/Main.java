@@ -39,8 +39,8 @@ public class Main {
                     }
                     case 2 -> {
                         if (cronometro.pausar()) {
-                            double segundo = converterSegundos(cronometro.getTempoTotal());
-                            System.out.printf("Sessão pausada tempo decorrido:  %.2f\n", segundo);
+
+                            System.out.printf("Sessão pausada tempo decorrido:  %s\n", conversaoFormatoHora(cronometro.getTempoTotal()));
                         } else if (!cronometro.isSessaoAtiva()) {
                             System.out.println("Sessão ainda não iniciada");
                         } else {
@@ -59,10 +59,9 @@ public class Main {
                     case 4 -> {
                         if (cronometro.encerrar()) {
                             var tempoSessao = cronometro.getTempoTotal();
-                            double segundo = converterSegundos(tempoSessao);
                             System.out.println("Encerrando a sessão\n");
                             sessoes.add(new SessaoTrabalho(nomeSessao, tempoSessao));
-                            System.out.printf("Sessão %s encerrada tempo decorrido:  %.2f\n", nomeSessao, segundo);
+                            System.out.printf("Sessão %s encerrada tempo decorrido:  %s\n", nomeSessao, conversaoFormatoHora(tempoSessao));
 
                         } else {
                             System.out.println("Não existe sessão ativa para encerrar.");
@@ -125,14 +124,21 @@ public class Main {
         } else {
             System.out.println("===============Histórico===============");
             for (SessaoTrabalho sessao : sessoes) {
-                System.out.printf("  %-10.10s        Tempo:%10.2fs  \n", sessao.nome(), converterSegundos(sessao.tempoNanos()));
+                System.out.printf("  %-10.10s        Tempo:%s\n", sessao.nome(), conversaoFormatoHora(sessao.tempoNanos()));
             }
             System.out.println("=======================================");
         }
     }
 
-    private static double converterSegundos(long nanossegundos) {
-        return nanossegundos / 1_000_000_000.0;
+    private static String conversaoFormatoHora(long nanossegundos) {
+        long segundos = nanossegundos / 1_000_000_000;
+        var hora = segundos / 3600;
+        var sobra = segundos % 3600;
+        var minuto = sobra / 60;
+        var segundo = sobra % 60;
+
+
+        return String.format("%02d:%02d:%02d", hora, minuto, segundo);
     }
 
     private static boolean encerramentoPrograma(Scanner scanner, Cronometro cronometro) {

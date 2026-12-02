@@ -32,7 +32,8 @@ Além de sua finalidade prática, o projeto tem como objetivo consolidar conheci
 - Encapsulamento e separação de responsabilidades
 - Estruturas condicionais e de repetição
 - Validação de regras de negócio
-- Controle de estados da aplicação
+- Controle de estados da aplicação com `enum`
+- Transições de estado e refatoração de código
 - Escopo de variáveis
 - Métodos com retorno
 - Java Collections (`List` e `ArrayList`)
@@ -51,6 +52,20 @@ O cronômetro utiliza `System.nanoTime()` para medir intervalos de tempo, permit
 Durante a execução, o usuário pode iniciar, pausar, retomar e encerrar o cronômetro.
 
 O tempo transcorrido durante as pausas não é contabilizado no resultado final.
+
+### Controle de estados
+
+O enum `EstadoCronometro` representa os três estados possíveis da sessão: `INATIVO`, `EM_EXECUCAO` e `PAUSADO`. Ele substitui os dois atributos booleanos utilizados anteriormente, centralizando a representação do estado atual na classe `Cronometro`.
+
+| Estado atual | Iniciar | Pausar | Retomar | Encerrar |
+|---|:---:|:---:|:---:|:---:|
+| `INATIVO` | Sim | Não | Não | Não |
+| `EM_EXECUCAO` | Não | Sim | Não | Sim |
+| `PAUSADO` | Não | Não | Sim | Sim |
+
+As validações e transições são controladas pela classe `Cronometro`, preservando o contrato dos métodos públicos e o comportamento da aplicação sem exigir alterações na classe `Main`.
+
+### Registro e apresentação das sessões
 
 Ao encerrar uma sessão, seu nome e tempo acumulado são armazenados em uma lista, permitindo a consulta posterior pelo menu de histórico.
 
@@ -169,6 +184,7 @@ Foram realizados testes manuais para verificar o comportamento das principais fu
 - Descarte das frações de segundo na apresentação.
 - Suporte a durações superiores a 24 horas.
 - Integração da formatação com a pausa, o encerramento e o histórico.
+- Testes de regressão das 12 combinações entre estados e operações do cronômetro após a refatoração com `enum`.
 
 ### Exemplos de conversão
 
@@ -198,6 +214,7 @@ A lógica de conversão foi desenvolvida e testada isoladamente antes de ser int
 - [x] Histórico de atividades e tempos registrados.
 - [x] Confirmação de saída.
 - [x] Formatação do tempo em horas, minutos e segundos (`HH:mm:ss`).
+- [x] Refatoração do controle de estados utilizando `enum`.
 
 ### Próximas melhorias
 

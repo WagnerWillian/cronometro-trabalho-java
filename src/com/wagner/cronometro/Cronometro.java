@@ -7,12 +7,11 @@ public class Cronometro {
 
     private long tempoTotal = 0;
 
-    private boolean estaPausado = false;
 
-    private boolean sessaoAtiva = false;
+    private EstadoCronometro estado = EstadoCronometro.INATIVO;
 
     public boolean isSessaoAtiva() {
-        return sessaoAtiva;
+        return estado == EstadoCronometro.EM_EXECUCAO || estado == EstadoCronometro.PAUSADO;
     }
 
     public long getTempoTotal() {
@@ -21,19 +20,19 @@ public class Cronometro {
 
     private void play() {
         this.tempoInicio = System.nanoTime();
-        sessaoAtiva = true;
+        estado = EstadoCronometro.EM_EXECUCAO;
     }
 
     private void pause() {
         this.tempoFim = System.nanoTime();
-        estaPausado = true;
+        estado = EstadoCronometro.PAUSADO;
         this.tempoTotal += this.tempoFim - this.tempoInicio;
         this.tempoInicio = 0;
         this.tempoFim = 0;
     }
 
     public boolean iniciar() {
-        if (!estaPausado && !sessaoAtiva) {
+        if (estado == EstadoCronometro.INATIVO) {
             this.tempoTotal = 0;
             play();
             return true;
@@ -44,7 +43,7 @@ public class Cronometro {
     }
 
     public boolean pausar() {
-        if (sessaoAtiva && !estaPausado) {
+        if (estado == EstadoCronometro.EM_EXECUCAO) {
             pause();
             return true;
         } else {
@@ -53,8 +52,7 @@ public class Cronometro {
     }
 
     public boolean retomar() {
-        if (sessaoAtiva && estaPausado) {
-            estaPausado = false;
+        if (estado == EstadoCronometro.PAUSADO) {
             play();
             return true;
         } else {
@@ -63,20 +61,20 @@ public class Cronometro {
     }
 
     public boolean encerrar() {
-        if (sessaoAtiva && !estaPausado) {
+        if (estado == EstadoCronometro.EM_EXECUCAO) {
             pause();
             finalizarSessao();
             return true;
-        } else if (sessaoAtiva && estaPausado) {
+        } else if (estado == EstadoCronometro.PAUSADO) {
             finalizarSessao();
             return true;
         } else {
             return false;
         }
     }
+
     private void finalizarSessao() {
-        sessaoAtiva = false;
-        estaPausado = false;
+        estado = EstadoCronometro.INATIVO;
     }
 
 }

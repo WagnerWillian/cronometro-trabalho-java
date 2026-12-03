@@ -1,3 +1,4 @@
+
 # ⏱️ Cronômetro de Trabalho — Java
 
 Aplicação de console desenvolvida em Java para controlar e contabilizar o tempo dedicado a atividades profissionais.
@@ -18,12 +19,14 @@ Além de sua finalidade prática, o projeto tem como objetivo consolidar conheci
 - **Validação de operações:** impede ações incompatíveis com o estado atual do cronômetro.
 - **Validação de entradas:** impede nomes vazios e trata opções inválidas do menu.
 - **Confirmação de saída:** evita o encerramento acidental da aplicação durante uma sessão ativa.
+- **Execução automatizada no Windows:** permite compilar e executar a aplicação utilizando um arquivo `.bat`, sem a necessidade de digitar comandos manualmente.
 
 ## 🛠️ Tecnologias utilizadas
 
 - Java 21
 - IntelliJ IDEA
 - Git e GitHub
+- Windows Batch Script (`.bat`)
 
 ## 🧠 Conceitos aplicados
 
@@ -44,6 +47,8 @@ Além de sua finalidade prática, o projeto tem como objetivo consolidar conheci
 - Formatação de informações com `printf()` e `String.format()`
 - Extração e reutilização de métodos
 - Medição de intervalos utilizando `System.nanoTime()`
+- Compilação e execução de aplicações Java pelo terminal
+- Automação de compilação e execução utilizando scripts Batch
 
 ## ⚙️ Como funciona
 
@@ -81,28 +86,57 @@ A aplicação também realiza validações para evitar operações inválidas, c
 
 ### Pré-requisitos
 
-- JDK 21 instalado.
+- JDK 21 instalado e configurado na variável de ambiente `PATH`.
 - Git instalado, caso utilize a clonagem do repositório.
 
-Para verificar a instalação do Java, execute:
+Para verificar a instalação do Java, execute no terminal:
 
 ```bash
 java -version
 javac -version
 ```
 
-### 1. Clonar o repositório
+### 1. Obter o projeto
+
+Clone o repositório utilizando o Git:
 
 ```bash
 git clone URL_DO_REPOSITORIO
 cd cronometro-trabalho-java
 ```
 
-Também é possível baixar o projeto diretamente pelo GitHub, utilizando a opção **Code > Download ZIP**.
+Também é possível baixar o projeto diretamente pelo GitHub:
 
-### 2. Compilar o projeto
+1. Clique no botão **Code**.
+2. Selecione **Download ZIP**.
+3. Extraia os arquivos para uma pasta de sua preferência.
 
-Na pasta raiz do projeto, execute:
+### 2. Execução automatizada — Windows (recomendada)
+
+O projeto disponibiliza o arquivo `executar.bat`, responsável por automatizar a compilação e a execução da aplicação.
+
+Para utilizá-lo:
+
+1. Certifique-se de que o JDK 21 está instalado e configurado.
+2. Abra a pasta raiz do projeto.
+3. Localize o arquivo `executar.bat`.
+4. Clique duas vezes sobre o arquivo.
+
+O script realizará automaticamente a compilação das classes Java e iniciará a aplicação no terminal.
+
+Também é possível executar o script pelo PowerShell:
+
+```powershell
+.\executar.bat
+```
+
+> **Nota:** o script é destinado ao sistema operacional Windows. Não é necessário instalar o IntelliJ IDEA para executar a aplicação.
+
+### 3. Compilação e execução manual
+
+Para executar a aplicação manualmente, abra um terminal na pasta raiz do projeto.
+
+Compile os arquivos Java:
 
 ```bash
 javac -encoding UTF-8 -d out src/com/wagner/cronometro/*.java
@@ -110,13 +144,15 @@ javac -encoding UTF-8 -d out src/com/wagner/cronometro/*.java
 
 Os arquivos compilados serão armazenados na pasta `out`.
 
-### 3. Executar a aplicação
+Em seguida, execute a classe principal:
 
 ```bash
 java -cp out com.wagner.cronometro.Main
 ```
 
-### Executar pelo IntelliJ IDEA
+Essa alternativa permite executar a aplicação sem utilizar o script Batch.
+
+### 4. Executar pelo IntelliJ IDEA
 
 1. Abra o IntelliJ IDEA.
 2. Selecione a opção **Open**.
@@ -215,16 +251,18 @@ A lógica de conversão foi desenvolvida e testada isoladamente antes de ser int
 - [x] Confirmação de saída.
 - [x] Formatação do tempo em horas, minutos e segundos (`HH:mm:ss`).
 - [x] Refatoração do controle de estados utilizando `enum`.
+- [x] Automação da compilação e execução no Windows utilizando script Batch.
 
 ### Próximas melhorias
 
 - [ ] Persistência dos dados.
 - [ ] Recuperação do histórico ao iniciar a aplicação.
 - [ ] Implementação de testes automatizados com JUnit.
+- [ ] Distribuição da aplicação como arquivo JAR executável.
 - [ ] Desenvolvimento de interface gráfica.
 
 ## 📚 Sobre o projeto
 
 Este projeto faz parte dos meus estudos de desenvolvimento de software com Java e está em evolução contínua.
 
-Seu desenvolvimento busca aplicar conceitos aprendidos em situações práticas, com foco na organização do código, implementação de regras de negócio e resolução de problemas.
+Seu desenvolvimento busca aplicar conceitos aprendidos em situações práticas, com foco na organização do código, implementação de regras de negócio, resolução de problemas e facilidade de utilização da aplicação.
